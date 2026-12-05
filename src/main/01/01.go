@@ -21,14 +21,19 @@ func toOccurences(numbers []int) map[int]int {
 }
 
 func sortedOccurences(occurences map[int]int) []int {
-	occurenceKeys := make([]int, 0, len(occurences))
-	for key := range occurences {
-		occurenceKeys = append(occurenceKeys, key)
-	}
+	occurenceKeys := KeysFromMap(occurences)
 	sort.Slice(occurenceKeys, func(i int, j int) bool {
 		return occurences[occurenceKeys[i]] > occurences[occurenceKeys[j]]
 	})
 	return occurenceKeys
+}
+
+func KeysFromMap[T comparable, K any](theMap map[T]K) []T {
+	keys := make([]T, 0, len(theMap))
+	for key := range theMap {
+		keys = append(keys, key)
+	}
+	return keys
 }
 
 func topN(numbers []int, n int) []int {
