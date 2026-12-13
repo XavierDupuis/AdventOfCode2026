@@ -1,15 +1,39 @@
 package utils
 
-func Map[T, U any](elements []T, mapper func(T) U) []U {
-	output := make([]U, len(elements))
+func Map[TIn, TOut any](elements []TIn, mapper func(TIn) TOut) []TOut {
+	output := make([]TOut, len(elements))
 	for i, value := range elements {
 		output[i] = mapper(value)
 	}
 	return output
 }
 
-func FlatMap[T, U any](elements []T, mapper func(T) []U) []U {
-	var output []U
+func MapWithIndex[TIn, TOut any](elements []TIn, mapper func(TIn, int) TOut) []TOut {
+	output := make([]TOut, len(elements))
+	for i, value := range elements {
+		output[i] = mapper(value, i)
+	}
+	return output
+}
+
+func Reduce[TIn, TOut any](elements []TIn, reducer func(TIn, TOut) TOut, base TOut) TOut {
+	acc := base
+	for _, value := range elements {
+		acc = reducer(value, acc)
+	}
+	return acc
+}
+
+func ReduceWithIndex[TIn, TOut any](elements []TIn, reducer func(TIn, TOut, int) TOut, base TOut) TOut {
+	acc := base
+	for i, value := range elements {
+		acc = reducer(value, acc, i)
+	}
+	return acc
+}
+
+func FlatMap[TIn, TOut any](elements []TIn, mapper func(TIn) []TOut) []TOut {
+	var output []TOut
 	for _, value := range elements {
 		output = append(output, mapper(value)...)
 	}
