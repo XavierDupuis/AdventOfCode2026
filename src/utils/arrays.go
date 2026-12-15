@@ -53,3 +53,31 @@ func Filter[T any](elements []T, keep func(T) bool) []T {
 func Without[T any](elements []T, index int) []T {
 	return append(elements[:index], elements[index+1:]...)
 }
+
+func MinIndexFunc[S ~[]E, E any](s S, compare func(E, E) int) int {
+	if len(s) == 0 {
+		return -1
+	}
+
+	minIndex := 0
+	for i := 1; i < len(s); i++ {
+		if compare(s[i], s[minIndex]) < 0 {
+			minIndex = i
+		}
+	}
+	return minIndex
+}
+
+func MaxIndexFunc[S ~[]E, E any](s S, compare func(E, E) int) int {
+	if len(s) == 0 {
+		return -1
+	}
+
+	maxIndex := 0
+	for i := 1; i < len(s); i++ {
+		if compare(s[i], s[maxIndex]) > 0 {
+			maxIndex = i
+		}
+	}
+	return maxIndex
+}
