@@ -50,6 +50,24 @@ func Filter[T any](elements []T, keep func(T) bool) []T {
 	return result
 }
 
+func All[T any](elements []T, predicate func(T) bool) bool {
+	for _, element := range elements {
+		if !predicate(element) {
+			return false
+		}
+	}
+	return true
+}
+
+func Any[T any](elements []T, predicate func(T) bool) bool {
+	for _, element := range elements {
+		if predicate(element) {
+			return true
+		}
+	}
+	return false
+}
+
 func Without[T any](elements []T, index int) []T {
 	return append(elements[:index], elements[index+1:]...)
 }
